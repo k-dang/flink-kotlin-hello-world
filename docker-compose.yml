@@ -1,8 +1,6 @@
 services:
   jobmanager:
-    build:
-      context: .
-    image: flink-kotlin-cluster
+    image: flink:2.2.0-scala_2.12-java17
     container_name: flink-jobmanager
     hostname: jobmanager
     command: jobmanager
@@ -11,22 +9,15 @@ services:
     environment:
       FLINK_PROPERTIES: |
         jobmanager.rpc.address: jobmanager
-        jobmanager.bind-host: 0.0.0.0
-        rest.bind-address: 0.0.0.0
 
   taskmanager:
-    build:
-      context: .
-    image: flink-kotlin-cluster
+    image: flink:2.2.0-scala_2.12-java17
     container_name: flink-taskmanager
     hostname: taskmanager
     command: taskmanager
     depends_on:
       - jobmanager
     environment:
-      JOB_MANAGER_RPC_ADDRESS: jobmanager
       FLINK_PROPERTIES: |
         jobmanager.rpc.address: jobmanager
-        taskmanager.bind-host: 0.0.0.0
-        taskmanager.host: taskmanager
         taskmanager.numberOfTaskSlots: 2
