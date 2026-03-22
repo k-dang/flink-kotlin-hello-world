@@ -1,0 +1,21 @@
+[tools]
+java = "17"
+
+[vars]
+flink_jobmanager_container = "flink-jobmanager"
+flink_job_jar = "target/flink-kotlin-hello-world-1.0-SNAPSHOT.jar"
+flink_container_jar = "/tmp/flink-job.jar"
+flink_main_class = "org.example.MainKt"
+
+[tasks."flink:submit"]
+description = "Package and submit the app jar to the Docker Flink cluster"
+run = [
+  "mvn package -DskipTests",
+  "MSYS_NO_PATHCONV=1 docker cp {{vars.flink_job_jar}} {{vars.flink_jobmanager_container}}:{{vars.flink_container_jar}}",
+  "MSYS_NO_PATHCONV=1 docker exec {{vars.flink_jobmanager_container}} /opt/flink/bin/flink run --detached -c {{vars.flink_main_class}} {{vars.flink_container_jar}}",
+]
+run_windows = [
+  "mvn package -DskipTests",
+  "set MSYS_NO_PATHCONV=1 && docker cp {{vars.flink_job_jar}} {{vars.flink_jobmanager_container}}:{{vars.flink_container_jar}}",
+  "set MSYS_NO_PATHCONV=1 && docker exec {{vars.flink_jobmanager_container}} /opt/flink/bin/flink run --detached -c {{vars.flink_main_class}} {{vars.flink_container_jar}}",
+]
