@@ -47,6 +47,16 @@ mvn package
 
 The shaded application jar is created in `target/flink-kotlin-hello-world-1.0-SNAPSHOT.jar`.
 
+## Run tests
+
+Run the full test suite with Maven:
+
+```bash
+mvn test
+```
+
+This runs `src/test/kotlin/org/example/MainTest.kt` and verifies the sample Flink job uppercases the expected records.
+
 ## Run locally with Maven
 
 ```bash
